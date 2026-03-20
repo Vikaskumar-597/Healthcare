@@ -1,0 +1,289 @@
+.priority-queue-page {
+  width: 100%;
+  padding: 0 0 4rem;
+  animation: fadeIn 0.5s ease;
+}
+
+.pq-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 1rem;
+  padding: 1.5rem 0 1rem;
+}
+
+.pq-header h1 {
+  font-size: 1.85rem;
+  font-weight: 800;
+  margin: 0 0 0.25rem;
+  color: var(--text);
+  letter-spacing: -0.3px;
+}
+
+.pq-subtitle {
+  color: var(--muted);
+  font-size: 0.9rem;
+  margin: 0;
+}
+
+.pq-controls {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.auto-refresh-toggle {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 1rem;
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  cursor: pointer;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.btn-refresh-queue {
+  padding: 0.5rem 1.25rem;
+  background: linear-gradient(135deg, var(--primary) 0%, #2563eb 100%);
+  color: white;
+  border: none;
+  border-radius: var(--radius);
+  font-weight: 600;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.btn-refresh-queue:hover {
+  box-shadow: 0 4px 12px var(--primary-glow);
+  transform: translateY(-1px);
+}
+
+/* Stats */
+.pq-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.pq-stat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 1.1rem;
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  transition: all 0.3s ease;
+}
+
+.pq-stat:hover { transform: translateY(-3px); }
+
+.pq-stat.critical { border-color: rgba(124, 58, 237, 0.4); background: rgba(124, 58, 237, 0.1); }
+.pq-stat.high { border-color: rgba(239, 68, 68, 0.4); background: rgba(239, 68, 68, 0.1); }
+.pq-stat.medium { border-color: rgba(245, 158, 11, 0.4); background: rgba(245, 158, 11, 0.1); }
+.pq-stat.low { border-color: rgba(16, 185, 129, 0.4); background: rgba(16, 185, 129, 0.1); }
+.pq-stat.total { border-color: rgba(59, 130, 246, 0.4); background: rgba(59, 130, 246, 0.1); }
+
+.pq-stat-icon { font-size: 1.25rem; }
+.pq-stat-value { font-size: 1.85rem; font-weight: 800; color: #60a5fa; }
+.pq-stat-label { font-size: 0.75rem; color: var(--muted); font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; }
+
+.pq-updated {
+  font-size: 0.8rem;
+  color: var(--muted);
+  margin: 0 0 1rem;
+}
+
+.pq-error {
+  padding: 1rem;
+  background: rgba(239, 68, 68, 0.1);
+  border: 1px solid var(--danger);
+  border-radius: var(--radius);
+  color: var(--danger);
+  margin-bottom: 1rem;
+}
+
+/* Empty state */
+.pq-empty {
+  text-align: center;
+  padding: 4rem 2rem;
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.pq-empty-icon { font-size: 3rem; margin-bottom: 1rem; }
+.pq-empty h3 { font-size: 1.25rem; margin: 0 0 0.5rem; color: var(--success); }
+.pq-empty p { color: var(--muted); margin: 0; }
+
+/* Table */
+.pq-table-wrapper {
+  overflow-x: auto;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow);
+}
+
+.pq-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--card-bg);
+}
+
+.pq-table thead tr {
+  background: var(--surface);
+  border-bottom: 2px solid var(--border);
+}
+
+.pq-table th {
+  padding: 1rem 0.75rem;
+  text-align: left;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.pq-table td {
+  padding: 0.9rem 0.75rem;
+  border-bottom: 1px solid var(--border);
+  font-size: 0.92rem;
+  color: var(--text);
+  vertical-align: middle;
+}
+
+.pq-row {
+  transition: all 0.2s ease;
+}
+
+.pq-row:hover {
+  background: rgba(59, 130, 246, 0.05);
+}
+
+.pq-row.critical { border-left: 4px solid #7c3aed; }
+.pq-row.high { border-left: 4px solid var(--danger); }
+.pq-row.medium { border-left: 4px solid var(--warning); }
+.pq-row.low { border-left: 4px solid var(--success); }
+
+.urgent-row {
+  background: rgba(239, 68, 68, 0.04);
+}
+
+.queue-position {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.position-number {
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: var(--primary);
+}
+
+.next-badge {
+  font-size: 0.6rem;
+  font-weight: 800;
+  padding: 0.1rem 0.4rem;
+  background: linear-gradient(135deg, var(--success) 0%, #059669 100%);
+  color: white;
+  border-radius: 999px;
+  letter-spacing: 0.5px;
+  animation: pulse 1.5s ease-in-out infinite;
+}
+
+.patient-cell strong {
+  font-size: 0.95rem;
+  color: var(--text);
+}
+
+.age-cell { color: var(--muted); font-size: 0.85rem; }
+
+.score-cell {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  min-width: 80px;
+}
+
+.score-num {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--primary);
+}
+
+.score-mini-bar {
+  width: 100%;
+  height: 6px;
+  background: rgba(51, 65, 85, 0.5);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.score-mini-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--primary) 0%, #60a5fa 100%);
+  border-radius: 999px;
+  transition: width 0.5s ease;
+}
+
+.dept-cell {
+  font-size: 0.8rem;
+  color: var(--muted);
+  max-width: 160px;
+}
+
+.symptoms-cell {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  max-width: 200px;
+}
+
+.symptom-tag {
+  padding: 0.2rem 0.5rem;
+  background: rgba(59, 130, 246, 0.1);
+  border: 1px solid rgba(59, 130, 246, 0.2);
+  border-radius: 999px;
+  font-size: 0.7rem;
+  color: var(--primary);
+  white-space: nowrap;
+}
+
+.symptom-more {
+  padding: 0.2rem 0.5rem;
+  background: rgba(51, 65, 85, 0.5);
+  border-radius: 999px;
+  font-size: 0.7rem;
+  color: var(--muted);
+}
+
+.wait-cell { font-size: 0.85rem; color: var(--muted); }
+.wait-cell.long-wait { color: var(--warning); font-weight: 600; }
+
+/* Badge overrides for CRITICAL */
+.badge-critical {
+  background: linear-gradient(135deg, #7c3aed 0%, #6d28d9 100%);
+  color: white;
+  box-shadow: 0 4px 12px rgba(124, 58, 237, 0.3);
+  animation: pulse 1.5s ease-in-out infinite;
+}
+
+@media (max-width: 768px) {
+  .pq-table { font-size: 0.8rem; }
+  .pq-table th, .pq-table td { padding: 0.6rem 0.5rem; }
+  .dept-cell, .symptoms-cell { display: none; }
+}

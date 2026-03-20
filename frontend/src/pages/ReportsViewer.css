@@ -1,0 +1,262 @@
+.reports-viewer {
+  width: 100%;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1.75rem;
+}
+
+.reports-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+  padding: 1.75rem 2rem;
+  background: linear-gradient(135deg, rgba(124,58,237,0.12) 0%, rgba(109,40,217,0.12) 100%);
+  border: 1px solid rgba(124,58,237,0.2);
+  border-radius: 16px;
+  animation: slideUp 0.5s ease;
+}
+
+.reports-header h1 {
+  font-size: 1.85rem;
+  font-weight: 800;
+  margin: 0 0 0.25rem;
+  color: var(--text);
+  letter-spacing: -0.3px;
+}
+
+.reports-header p { color: var(--muted); margin: 0; font-size: 0.95rem; }
+
+.btn-upload-toggle {
+  padding: 0.75rem 1.5rem;
+  background: linear-gradient(135deg, #7c3aed 0%, #6d28d9 100%);
+  color: white;
+  border: none;
+  border-radius: 10px;
+  font-weight: 700;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 15px rgba(124,58,237,0.35);
+  white-space: nowrap;
+}
+
+.btn-upload-toggle:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(124,58,237,0.45);
+}
+
+/* Upload Form */
+.upload-form-card {
+  background: var(--card-bg);
+  border: 1px solid rgba(124,58,237,0.25);
+  border-radius: 16px;
+  padding: 2rem;
+  box-shadow: var(--shadow);
+  animation: slideUp 0.4s ease;
+}
+
+.upload-form-card h2 {
+  font-size: 1.1rem;
+  font-weight: 700;
+  margin: 0 0 1.5rem;
+  color: var(--text);
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.upload-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.upload-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.upload-field label {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.upload-field input,
+.upload-field textarea {
+  padding: 0.75rem 1rem;
+  border: 1.5px solid var(--input-border);
+  border-radius: 10px;
+  background: var(--input-bg);
+  color: var(--input-text);
+  font-size: 0.95rem;
+  transition: all 0.2s ease;
+  resize: vertical;
+  width: 100%;
+}
+
+.upload-field input:focus,
+.upload-field textarea:focus {
+  border-color: #7c3aed;
+  box-shadow: 0 0 0 3px rgba(124,58,237,0.2);
+  outline: none;
+}
+
+/* Drop Zone */
+.drop-zone {
+  border: 2px dashed var(--border);
+  border-radius: 12px;
+  padding: 2.5rem 1rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  background: rgba(15,23,42,0.3);
+  text-align: center;
+}
+
+.drop-zone:hover,
+.drop-zone.drag-over {
+  border-color: #7c3aed;
+  background: rgba(124,58,237,0.08);
+  transform: scale(1.01);
+}
+
+.drop-zone.has-file {
+  border-color: var(--success);
+  background: rgba(16,185,129,0.06);
+}
+
+.drop-icon { font-size: 2rem; }
+.drop-text { font-size: 0.95rem; font-weight: 600; color: var(--text); }
+.drop-filename { font-size: 0.9rem; font-weight: 700; color: var(--success); }
+.drop-hint { font-size: 0.8rem; color: var(--muted); }
+
+.btn-submit-report {
+  padding: 0.9rem;
+  background: linear-gradient(135deg, #7c3aed 0%, #6d28d9 100%);
+  color: white;
+  border: none;
+  border-radius: 10px;
+  font-weight: 700;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 15px rgba(124,58,237,0.35);
+}
+
+.btn-submit-report:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(124,58,237,0.45);
+}
+
+.btn-submit-report:disabled { opacity: 0.6; cursor: not-allowed; transform: none; }
+
+/* Reports List */
+.reports-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.report-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+  padding: 1.25rem 1.5rem;
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  box-shadow: var(--shadow);
+  transition: all 0.3s ease;
+  animation: slideUp 0.4s ease;
+}
+
+.report-item:hover {
+  border-color: rgba(124,58,237,0.4);
+  transform: translateX(4px);
+  box-shadow: var(--shadow);
+}
+
+.report-item-left {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.report-file-icon {
+  width: 44px;
+  height: 44px;
+  background: rgba(124,58,237,0.12);
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.4rem;
+  flex-shrink: 0;
+}
+
+.report-item-info { display: flex; flex-direction: column; gap: 0.3rem; }
+.report-item-info strong { font-size: 0.95rem; color: var(--text); }
+
+.report-item .small {
+  font-size: 0.82rem;
+  color: var(--muted);
+  margin: 0;
+}
+
+.report-item .date {
+  font-size: 0.78rem;
+  color: var(--muted);
+  padding: 0.2rem 0.6rem;
+  background: rgba(51,65,85,0.4);
+  border-radius: 999px;
+  width: fit-content;
+}
+
+.btn-download {
+  padding: 0.5rem 1.25rem;
+  background: linear-gradient(135deg, #7c3aed 0%, #6d28d9 100%);
+  color: white;
+  border-radius: 8px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: all 0.2s ease;
+  box-shadow: 0 4px 12px rgba(124,58,237,0.3);
+  white-space: nowrap;
+}
+
+.btn-download:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 18px rgba(124,58,237,0.4);
+  color: white;
+}
+
+/* Empty */
+.no-reports {
+  padding: 4rem 2rem;
+  text-align: center;
+  background: var(--card-bg);
+  border: 1px dashed var(--border);
+  border-radius: 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.no-reports-icon { font-size: 3rem; margin-bottom: 0.5rem; }
+.no-reports p { color: var(--muted); margin: 0; font-size: 0.95rem; }

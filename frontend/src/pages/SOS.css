@@ -1,0 +1,435 @@
+.sos-page {
+  width: 100%;
+  padding: 0 0 4rem;
+  animation: fadeIn 0.5s ease;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2rem;
+}
+
+.sos-header {
+  width: 100%;
+  text-align: center;
+  padding: 1.5rem 0 0;
+}
+
+.sos-header h1 {
+  font-size: 2.2rem;
+  font-weight: 800;
+  margin: 0 0 0.5rem;
+  color: #f87171;
+}
+
+.sos-subtitle {
+  color: var(--muted);
+  font-size: 1rem;
+  margin: 0;
+}
+
+.sos-center {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 300px;
+  width: 100%;
+}
+
+.sos-idle {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+/* Main SOS button */
+.sos-main-btn {
+  width: 220px;
+  height: 220px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #ef4444 0%, #b91c1c 100%);
+  border: 6px solid rgba(239, 68, 68, 0.4);
+  color: white;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.25rem;
+  cursor: pointer;
+  box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.4);
+  animation: sos-pulse 2s ease-in-out infinite;
+  transition: all 0.3s ease;
+}
+
+.sos-main-btn:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 60px rgba(239, 68, 68, 0.6);
+}
+
+.sos-main-btn:active {
+  transform: scale(0.97);
+}
+
+@keyframes sos-pulse {
+  0% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.5); }
+  70% { box-shadow: 0 0 0 30px rgba(239, 68, 68, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0); }
+}
+
+.sos-btn-icon { font-size: 2.5rem; }
+.sos-btn-text { font-size: 1.1rem; font-weight: 800; letter-spacing: 1px; }
+.sos-btn-sub { font-size: 0.75rem; opacity: 0.8; }
+
+.sos-hint {
+  color: var(--muted);
+  font-size: 0.9rem;
+  text-align: center;
+  max-width: 300px;
+}
+
+/* Countdown */
+.sos-countdown {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.countdown-ring {
+  width: 160px;
+  height: 160px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #ef4444 0%, #b91c1c 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: sos-pulse 1s ease-in-out infinite;
+  box-shadow: 0 0 40px rgba(239, 68, 68, 0.5);
+}
+
+.countdown-number {
+  font-size: 4rem;
+  font-weight: 900;
+  color: white;
+}
+
+.countdown-text {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--danger);
+}
+
+.btn-cancel-sos {
+  padding: 0.75rem 2rem;
+  background: transparent;
+  border: 2px solid var(--border);
+  color: var(--muted);
+  border-radius: var(--radius);
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.btn-cancel-sos:hover {
+  border-color: var(--danger);
+  color: var(--danger);
+}
+
+/* Sending */
+.sos-sending {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.sending-pulse {
+  width: 80px;
+  height: 80px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.sos-sending p {
+  font-size: 1.1rem;
+  color: var(--danger);
+  font-weight: 600;
+  animation: pulse 1s ease-in-out infinite;
+}
+
+/* Sent */
+.sos-sent {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  text-align: center;
+  animation: slideUp 0.5s ease;
+}
+
+.sent-icon {
+  font-size: 4rem;
+  animation: scaleIn 0.5s ease;
+}
+
+.sos-sent h2 {
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: var(--success);
+  margin: 0;
+}
+
+.sos-sent p {
+  color: var(--muted);
+  margin: 0;
+}
+
+.location-info {
+  padding: 0.75rem 1.5rem;
+  background: rgba(16, 185, 129, 0.1);
+  border: 1px solid var(--success);
+  border-radius: var(--radius);
+  font-size: 0.9rem;
+  color: var(--success);
+}
+
+.sos-sent-actions {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+  justify-content: center;
+  margin-top: 0.5rem;
+}
+
+.btn-call-now {
+  padding: 0.85rem 2rem;
+  background: linear-gradient(135deg, var(--success) 0%, #059669 100%);
+  color: white;
+  border-radius: var(--radius);
+  font-weight: 700;
+  text-decoration: none;
+  transition: all 0.2s ease;
+  box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3);
+}
+
+.btn-call-now:hover {
+  transform: translateY(-2px);
+  color: white;
+}
+
+.btn-reset-sos {
+  padding: 0.85rem 2rem;
+  background: transparent;
+  border: 2px solid var(--border);
+  color: var(--muted);
+  border-radius: var(--radius);
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.btn-reset-sos:hover {
+  border-color: var(--primary);
+  color: var(--primary);
+}
+
+.emergency-contacts {
+  width: 100%;
+}
+
+.emergency-contacts h2 {
+  font-size: 1.2rem;
+  font-weight: 700;
+  margin: 0 0 1rem;
+  color: var(--text);
+}
+
+.contacts-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1rem;
+}
+
+.contact-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 1.5rem;
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  text-decoration: none;
+  color: var(--text);
+  transition: all 0.3s ease;
+  box-shadow: var(--shadow);
+}
+
+.contact-card:hover {
+  border-color: var(--danger);
+  transform: translateY(-4px);
+  box-shadow: 0 8px 20px rgba(239, 68, 68, 0.2);
+  color: var(--text);
+}
+
+.contact-icon { font-size: 2rem; }
+.contact-name { font-size: 0.88rem; font-weight: 600; color: var(--muted); }
+.contact-number { font-size: 1.6rem; font-weight: 800; color: #f87171; }
+
+.nearest-hospitals {
+  width: 100%;
+}
+
+.nearest-hospitals h2 {
+  font-size: 1.2rem;
+  font-weight: 700;
+  margin: 0 0 1rem;
+  color: var(--text);
+}
+
+.hospitals-sos-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 1rem;
+}
+
+.hospital-sos-card {
+  padding: 1.25rem;
+  background: var(--card-bg);
+  border: 2px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  transition: all 0.3s ease;
+  animation: slideUp 0.5s ease;
+}
+
+.hospital-sos-card.available {
+  border-color: rgba(16, 185, 129, 0.3);
+}
+
+.hospital-sos-card.full {
+  border-color: rgba(239, 68, 68, 0.3);
+  opacity: 0.7;
+}
+
+.hospital-sos-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-lg);
+}
+
+.hospital-sos-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+}
+
+.hospital-sos-header h3 {
+  font-size: 1rem;
+  font-weight: 700;
+  margin: 0;
+  color: var(--text);
+}
+
+.hospital-status-badge {
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 0.2rem 0.6rem;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.hospital-status-badge.open {
+  background: rgba(16, 185, 129, 0.15);
+  color: var(--success);
+  border: 1px solid var(--success);
+}
+
+.hospital-status-badge.full {
+  background: rgba(239, 68, 68, 0.15);
+  color: var(--danger);
+  border: 1px solid var(--danger);
+}
+
+.hospital-sos-address,
+.hospital-sos-phone {
+  font-size: 0.8rem;
+  color: var(--muted);
+  margin: 0 0 0.5rem;
+}
+
+.hospital-sos-beds {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  margin: 0.75rem 0;
+}
+
+.bed-mini {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.35rem 0.6rem;
+  border-radius: 4px;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.bed-mini.ok {
+  background: rgba(16, 185, 129, 0.1);
+  color: var(--success);
+}
+
+.bed-mini.none {
+  background: rgba(239, 68, 68, 0.1);
+  color: var(--danger);
+}
+
+.icu-badge {
+  display: inline-block;
+  padding: 0.25rem 0.75rem;
+  background: linear-gradient(135deg, #7c3aed 0%, #6d28d9 100%);
+  color: white;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  margin-bottom: 0.75rem;
+}
+
+.btn-call-hospital {
+  display: block;
+  width: 100%;
+  padding: 0.6rem;
+  background: linear-gradient(135deg, var(--success) 0%, #059669 100%);
+  color: white;
+  border-radius: var(--radius);
+  font-weight: 700;
+  font-size: 0.85rem;
+  text-align: center;
+  text-decoration: none;
+  transition: all 0.2s ease;
+  margin-top: 0.5rem;
+}
+
+.btn-call-hospital:hover {
+  opacity: 0.9;
+  transform: translateY(-1px);
+  color: white;
+}
+
+.sos-muted {
+  color: var(--muted);
+  text-align: center;
+  padding: 2rem;
+}
+
+@media (max-width: 900px) {
+  .contacts-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 768px) {
+  .hospitals-sos-grid { grid-template-columns: 1fr; }
+  .sos-main-btn { width: 180px; height: 180px; }
+}
